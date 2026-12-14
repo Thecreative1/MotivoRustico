@@ -1011,7 +1011,7 @@
       const tipo = tipoMuroSelect.value;
       if (!valoresMuro[tipo]) return;
       if (larguraInput.dataset.editadoManual !== "true") {
-        larguraInput.value = String(valoresMuro[tipo].largura).replace(".", ",");
+        larguraInput.value = String(valoresMuro[tipo].largura);
       }
     }
 
