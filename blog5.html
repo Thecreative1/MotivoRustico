@@ -183,10 +183,10 @@
   <link rel="stylesheet" href="cookie-consent.css">
   <link rel="stylesheet" href="artigo.css">
   <style>
-    /* Atalhos oficiais no topo: quem procura licenca vai direto ao servico publico */
+    /* Resumo no topo: respostas curtas que levam ao artigo; links oficiais dentro das seccoes */
     .atalhos { margin: 22px 0 26px; padding: 20px; background: var(--creme); border: 1px solid #f0dcb4; border-radius: 14px; }
     .atalhos-titulo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.35rem; line-height: 1.25; color: var(--tinta); }
-    .atalhos-intro { margin: 6px 0 16px; line-height: 1.55; }
+    .atalhos-titulo { margin-bottom: 14px; }
     .atalhos-lista { display: grid; gap: 10px; }
     .atalho { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border-radius: 10px; border: 1px solid #dccfb8; background: #fff; color: var(--tinta); text-decoration: none; line-height: 1.35; }
     .atalho b { display: block; font-size: 1.05rem; }
@@ -194,12 +194,16 @@
     .atalho::after { content: "\2192"; font-size: 1.2rem; font-weight: 700; }
     .atalho:hover { border-color: var(--tinta); }
     .atalho:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+    .atalhos-lista a[href^="#"]::after { content: "\2193"; }
     .atalho-principal { background: var(--tinta); border-color: var(--tinta); color: #fff; }
     .atalho-principal small { color: #e8e1d5; }
-    .atalhos-112 { margin-top: 14px; font-weight: 600; line-height: 1.5; color: #9b1c1c; }
-    .atalhos-112 a { color: inherit; }
+    .oficial { display: grid; gap: 10px; margin: 20px 0; }
+    .toc summary { cursor: pointer; }
+    .toc summary strong { display: inline; margin: 0; }
+    .toc[open] summary { margin-bottom: 8px; }
     .atalhos-mtr { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0dcb4; line-height: 1.55; font-size: 0.95rem; }
     .atalhos-mtr a { color: var(--ouro-texto); font-weight: 600; }
+    .atalhos-mtr a.atalhos-112 { color: #9b1c1c; }
     html { scroll-padding-top: 100px; }
     @media (max-width: 768px) {
       .blog-img { height: 150px; margin-bottom: 8px; }
@@ -245,15 +249,14 @@
   <div class="blog-meta">Publicado por Motivo Rústico • Junho 2025 • <strong>Atualizado:</strong> Janeiro 2026</div>
 
   <div class="atalhos" role="group" aria-labelledby="atalhos-titulo" data-nosnippet>
-    <div class="atalhos-titulo" id="atalhos-titulo">Quer fazer uma queima? Fale com os serviços oficiais</div>
-    <div class="atalhos-intro"><strong>A Motivo Rústico não emite licenças nem autorizações.</strong> Os pedidos e as dúvidas tratam-se aqui:</div>
+    <div class="atalhos-titulo" id="atalhos-titulo">O essencial antes de queimar</div>
     <div class="atalhos-lista">
-      <a class="atalho atalho-principal" href="https://fogos.icnf.pt/queimasqueimadas/" target="_blank" rel="noopener"><span><b>Pedir ou comunicar a queima</b><small>Plataforma oficial do ICNF</small></span></a>
-      <a class="atalho" href="tel:808200520" onclick="event.stopPropagation()"><span><b>Ligar 808 200 520</b><small>Linha oficial de apoio Portugal Chama (custo de chamada local)</small></span></a>
-      <a class="atalho" href="https://www.ipma.pt/pt/riscoincendio/" target="_blank" rel="noopener"><span><b>Ver o risco de incêndio de hoje</b><small>IPMA. Com perigo «muito elevado» ou «máximo» é proibido queimar</small></span></a>
+      <a class="atalho" href="#quando"><span><b>Posso queimar hoje?</b><small>Depende do risco do dia no seu concelho. Com perigo «muito elevado» ou «máximo» é proibido.</small></span></a>
+      <a class="atalho" href="#epoca"><span><b>Preciso de licença?</b><small>Em regra, autorização de 1 de junho a 31 de outubro e comunicação prévia no resto do ano.</small></span></a>
+      <a class="atalho" href="#passoapasso"><span><b>Como faço o pedido?</b><small>É online. Explicamos os 6 passos e o que precisa de ter consigo.</small></span></a>
+      <a class="atalho" href="#alternativas"><span><b>E se não quiser queimar?</b><small>Pode triturar, encaminhar os sobrantes ou pedir a limpeza do terreno.</small></span></a>
     </div>
-    <div class="atalhos-112">Há fogo ou a queima descontrolou-se? <a href="tel:112" onclick="event.stopPropagation()">Ligue já 112</a>.</div>
-    <div class="atalhos-mtr">Prefere não queimar? Cortamos o mato e removemos os sobrantes em Guimarães e arredores: <a href="https://wa.me/351918519619?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20or%C3%A7amento%20para%20limpeza%20de%20terreno." target="_blank" rel="noopener">peça orçamento de limpeza</a>.</div>
+    <div class="atalhos-mtr">A Motivo Rústico não emite licenças. Dúvidas sobre pedidos: linha oficial <a href="tel:808200520" onclick="event.stopPropagation()">808 200 520</a>. Se o fogo se descontrolar, <a class="atalhos-112" href="tel:112" onclick="event.stopPropagation()">ligue 112</a>.</div>
   </div>
   <div class="share-bar" aria-label="Partilhar este artigo">
     <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmotivorustico.pt%2Fblog5.html" target="_blank" rel="noopener" aria-label="Partilhar no Facebook">
@@ -278,8 +281,8 @@
     </button>
   </div>
 
-  <div class="toc" aria-label="Índice do artigo">
-    <strong>Conteúdo do guia</strong>
+  <details class="toc" aria-label="Índice do artigo">
+    <summary><strong>Conteúdo do guia</strong></summary>
     <ul>
       <li><a href="#diferenças">1. Queima vs Queimada</a></li>
       <li><a href="#quando">2. Quando comunicar/pedir autorização (e quando pode ser proibido)</a></li>
@@ -290,7 +293,7 @@
       <li><a href="#alternativas">7. Alternativas à queima + serviço Motivo Rústico</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-  </div>
+  </details>
 
   <section class="section">
     <p>
@@ -334,7 +337,7 @@
       Mesmo quando é permitida, pode exigir <strong>comunicação</strong> ou <strong>autorização</strong>.
     </p>
 
-    <h3>O que muda com a época do ano</h3>
+    <span id="epoca"></span><h3>O que muda com a época do ano</h3>
     <ul>
       <li><strong>De 1 de junho a 31 de outubro</strong> (regra geral): a queima de amontoados pode estar sujeita a <strong>autorização</strong> da Câmara Municipal.</li>
       <li><strong>Fora desse período</strong> (regra geral): pode ser exigida <strong>comunicação prévia</strong> ao município.</li>
@@ -349,6 +352,9 @@
       <li>Confirme as condições no <a href="https://www.sgifr.gov.pt/queimas" target="_blank" rel="noopener">SGIFR</a> e na plataforma oficial (ver abaixo).</li>
       <li>Se tiver dúvidas, confirme com a <strong>Câmara/Junta</strong> (sobretudo em zonas com regras locais específicas).</li>
     </ul>
+    <div class="oficial">
+      <a class="atalho" href="https://www.ipma.pt/pt/riscoincendio/" target="_blank" rel="noopener"><span><b>Ver o risco de incêndio de hoje</b><small>Site oficial do IPMA</small></span></a>
+    </div>
   </section>
 
   <section class="section" id="onde">
@@ -379,6 +385,9 @@
       <li>Submeta e guarde a confirmação (email/SMS ou comprovativo).</li>
       <li><strong>No próprio dia</strong>, volte a verificar o <a href="https://www.ipma.pt/pt/riscoincendio/" target="_blank" rel="noopener">risco do IPMA</a> e eventuais avisos municipais.</li>
     </ol>
+    <div class="oficial">
+      <a class="atalho atalho-principal" href="https://fogos.icnf.pt/queimasqueimadas/" target="_blank" rel="noopener"><span><b>Abrir a plataforma e fazer o pedido</b><small>Queimas e Queimadas, site oficial do ICNF</small></span></a>
+    </div>
     <div class="callout">
       <p>
         <strong>Dica:</strong> se for abordado por autoridades, pode ser pedido o comprovativo de <strong>comunicação/autorização</strong>. Guarde o registo no telemóvel.
@@ -431,6 +440,9 @@
       <strong>Peça orçamento:</strong> <a href="index.html#contactos" style="text-decoration: underline;">fale connosco aqui</a>.
     </p>
 
+    <div class="oficial">
+      <a class="atalho" href="https://wa.me/351918519619?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20or%C3%A7amento%20para%20limpeza%20de%20terreno." target="_blank" rel="noopener"><span><b>Pedir orçamento de limpeza</b><small>Por WhatsApp. Envie o local e, se puder, fotografias do terreno</small></span></a>
+    </div>
     <h3>Leituras recomendadas</h3>
     <ul>
       <li><a href="blog1.html">Limpeza de terrenos: regras e prazos</a></li>
